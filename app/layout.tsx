@@ -8,6 +8,7 @@ import ClientLayout from "@/components/ClientLayout";
 import AttributionTracker from "@/components/AttributionTracker";
 import MetaPixelTracker from "@/components/MetaPixelTracker";
 import PhoneClickTracker from "@/components/PhoneClickTracker";
+import MobileActionBar from "@/components/MobileActionBar";
 
 const oswald = Oswald({
   subsets: ["latin"],
@@ -185,6 +186,7 @@ export default function RootLayout({
           <Nav />
           <main className="flex-1">{children}</main>
           <Footer />
+          <MobileActionBar />
         </ClientLayout>
       </body>
     </html>
