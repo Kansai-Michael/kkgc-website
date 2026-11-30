@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 import { getAttribution } from "@/lib/attribution";
 import { fireAdsConversion } from "@/lib/adsConversion";
+import { fireGaLead } from "@/lib/gaLead";
 import { PREFILL_KEY } from "@/lib/bookingPrefill";
 
 const programs: Record<string, { label: string; timetableUrl: string }> = {
@@ -106,13 +107,10 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
       // reported once, not twice.
       fireAdsConversion();
 
-      if (typeof win !== "undefined" && typeof win.gtag === "function") {
-        // GA4 needs telling separately — fireAdsConversion reports to Google Ads
-        // only. Without this, Analytics counts a lead solely when someone
-        // completes a Kihon calendar booking and lands on /thank-you, which
-        // misses everyone who enquires through this form.
-        win.gtag("event", "generate_lead", { program: selected || "general" });
-      }
+      // GA4 needs telling separately — fireAdsConversion reports to Google Ads
+      // only. Counted once per person (see lib/gaLead.ts) so a later booking
+      // on /thank-you doesn't report a second lead.
+      fireGaLead({ program: selected || "general" });
 
       // Hand the details to BookingCalendar via sessionStorage, not the URL —
       // query params end up in GA4's page_location, which put families'

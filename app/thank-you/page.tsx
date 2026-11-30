@@ -1,7 +1,7 @@
 import Link from "next/link";
 import IframeEscape from "@/components/IframeEscape";
 import MetaPixelEvent from "@/components/MetaPixelEvent";
-import GAConversionEvent from "@/components/GAConversionEvent";
+import GABookingEvent from "@/components/GABookingEvent";
 import AdsConversionEvent from "@/components/AdsConversionEvent";
 
 const OLD_43 = "/images";
@@ -16,7 +16,7 @@ export const metadata = {
 export default function ThankYouPage() {
   return (
     <>
-      <GAConversionEvent event="generate_lead" />
+      <GABookingEvent />
       <AdsConversionEvent />
       <IframeEscape />
       <MetaPixelEvent event="Lead" />
