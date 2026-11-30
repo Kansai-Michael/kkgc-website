@@ -36,6 +36,13 @@ export default function ThankYouPage() {
         <p className="text-xl md:text-2xl text-white/90 mb-4 leading-snug">
           We&rsquo;ll contact you ASAP to be sure you&rsquo;re ready for your first visit. We&rsquo;re excited to meet you!
         </p>
+        <p className="bg-white/10 border border-white/20 rounded-lg px-5 py-4 text-white mb-6">
+          We&rsquo;ll text or call from{" "}
+          <a href="tel:0489265960" className="text-[#FFB800] hover:underline font-bold whitespace-nowrap">
+            0489 265 960
+          </a>{" "}
+          before your class &mdash; save the number so you know it&rsquo;s us!
+        </p>
         <p className="text-white/70 mb-10">
           Have questions before you meet us? Call{" "}
           <a href="tel:0489265960" className="text-[#FFB800] hover:underline font-semibold">

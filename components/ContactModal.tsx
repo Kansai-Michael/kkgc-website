@@ -248,6 +248,9 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
 
             {/* Footer */}
             <div className="bg-[#4A6DA0] px-6 py-3 text-center flex-shrink-0">
+              <p className="text-white/90 text-sm font-semibold mb-1">
+                We&apos;ll text or call from 0489 265 960 before your class &mdash; save the number!
+              </p>
               <p className="text-white/60 text-xs">
                 We will never sell or share your information for any reason, ever.
               </p>
