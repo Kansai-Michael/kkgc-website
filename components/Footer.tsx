@@ -8,7 +8,6 @@ const locations = [
   { name: "Springfield", href: "https://www.kansaikarate.com.au/" },
   { name: "Moggill", href: "https://www.kansaikarate.com.au/" },
   { name: "Willawong", href: "https://www.kansaikaratewillawong.com.au/" },
-  { name: "Clayfield", href: "https://www.karateclayfield.com/" },
 ];
 
 export default function Footer() {
