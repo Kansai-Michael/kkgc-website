@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import TimetableGate from "@/components/TimetableGate";
 import InteractiveTimetable from "@/components/InteractiveTimetable";
 import TrialCTA from "@/components/TrialCTA";
 
@@ -7,6 +8,8 @@ export const metadata: Metadata = {
   description:
     "The Kansai Karate Gold Coast class timetable. Pick your program and belt level to see exactly which classes you can attend — Monday to Thursday afternoons and Saturday mornings.",
   alternates: { canonical: "/timetable" },
+  // Hidden from Google so searchers go through the enquiry popup first.
+  robots: { index: false, follow: true },
 };
 
 const breadcrumbSchema = {
@@ -20,7 +23,7 @@ const breadcrumbSchema = {
 
 export default function TimetablePage() {
   return (
-    <>
+    <TimetableGate>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Hero */}
@@ -43,6 +46,6 @@ export default function TimetablePage() {
         heading="Found a class that fits? Your first lesson is free."
         subtext="Book your first lesson online in a minute — or give us a call and we'll help you pick the right class."
       />
-    </>
+    </TimetableGate>
   );
 }

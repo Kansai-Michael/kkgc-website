@@ -1,4 +1,5 @@
 import BookTrialButton from "@/components/BookTrialButton";
+import TimetableGate from "@/components/TimetableGate";
 import BookingCalendar from "@/components/BookingCalendar";
 import CubsTimetableGrid from "@/components/CubsTimetableGrid";
 import MasterTimetableGrid from "@/components/MasterTimetableGrid";
@@ -85,7 +86,7 @@ export default function TimetablePage({
     ? PROGRAMS.find((p) => p.id === highlightProgram)?.groups ?? null
     : null;
   return (
-    <>
+    <TimetableGate program={slug}>
       {/* Hero + Timetable + Booking — full bleed background */}
       <section
         className="relative text-white px-4 pt-14 pb-12"
@@ -335,6 +336,6 @@ export default function TimetablePage({
           </section>
         </>
       )}
-    </>
+    </TimetableGate>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import GrantTimetableAccess from "@/components/GrantTimetableAccess";
 
 const OLD_43 = "/images";
 const HERO_IMG = `${OLD_43}/kansai-homeheader.webp`;
@@ -27,6 +28,8 @@ export const metadata = {
  */
 export default function LinkExpiredPage() {
   return (
+    <>
+      <GrantTimetableAccess />
     <section
       className="relative flex items-center justify-center text-white"
       style={{
@@ -81,5 +84,6 @@ export default function LinkExpiredPage() {
         </p>
       </div>
     </section>
+    </>
   );
 }

@@ -1,11 +1,12 @@
 "use client";
 
-import { createContext, useContext, useState, useCallback } from "react";
+import { createContext, useContext, useState, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 
 import { getAttribution } from "@/lib/attribution";
 import { fireAdsConversion } from "@/lib/adsConversion";
 import { fireGaLead } from "@/lib/gaLead";
+import { grantTimetableAccess } from "@/lib/timetableAccess";
 import { PREFILL_KEY } from "@/lib/bookingPrefill";
 
 const programs: Record<string, { label: string; timetableUrl: string }> = {
@@ -33,8 +34,14 @@ const programs: Record<string, { label: string; timetableUrl: string }> = {
 
 const programKeys = Object.keys(programs);
 
+interface OpenModalOptions {
+  /** Where to send the visitor if they close the popup without submitting.
+   *  Set by TimetableGate, so closing it doesn't leave them on a blurred page. */
+  dismissTo?: string;
+}
+
 interface ContactModalContextType {
-  openModal: (program?: string) => void;
+  openModal: (program?: string, opts?: OpenModalOptions) => void;
 }
 
 const ContactModalContext = createContext<ContactModalContextType>({
@@ -55,7 +62,10 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
-  const openModal = useCallback((program?: string) => {
+  const dismissToRef = useRef<string | null>(null);
+
+  const openModal = useCallback((program?: string, opts?: OpenModalOptions) => {
+    dismissToRef.current = opts?.dismissTo ?? null;
     setSelected(program || "");
     setName("");
     setEmail("");
@@ -71,6 +81,14 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
     setStatus("idle");
     setErrorMsg("");
   }, []);
+
+  // The visitor closed the popup themselves (✕ or clicking outside it).
+  const dismissModal = useCallback(() => {
+    const dest = dismissToRef.current;
+    dismissToRef.current = null;
+    closeModal();
+    if (dest) router.push(dest);
+  }, [closeModal, router]);
 
   const handleSubmit = useCallback(async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -120,6 +138,10 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
       } catch {
         // Storage blocked (private mode) — the calendar just won't be prefilled.
       }
+      // Remember this browser has given its details, so the timetable pages
+      // don't ask again (see components/TimetableGate.tsx).
+      grantTimetableAccess();
+      dismissToRef.current = null;
       closeModal();
       router.push((selected ? programs[selected]?.timetableUrl : undefined) ?? "/timetable");
     } catch {
@@ -136,7 +158,7 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center"
           onClick={(e) => {
-            if (e.target === e.currentTarget) closeModal();
+            if (e.target === e.currentTarget) dismissModal();
           }}
         >
           <div className="absolute inset-0 bg-black/60" />
@@ -153,7 +175,7 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
                 </p>
               </div>
               <button
-                onClick={closeModal}
+                onClick={dismissModal}
                 className="text-white/80 hover:text-white ml-4 flex-shrink-0 text-2xl leading-none mt-1"
                 aria-label="Close"
               >
